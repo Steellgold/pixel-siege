@@ -6,7 +6,9 @@ Models from the owner are in `public/assets/models/cinematic/`. The briefing is
 read over the opening shot (22 s the first time, 10 s afterwards).
 
 The owner's track is streamed from their CDN (`use-drop-music.ts`), never from
-this repository. If it does not load, the game plays its own synthesized theme.
+this repository. It is loaded with the run; its intro plays in the cabin and it
+cuts to the drums at the jump. If it does not load, the game plays its own
+synthesized theme.
 
 Left to do: health bars over teammates, names once on the ground.
 Player-facing text is in French. The sequence is at night, first person after an exterior opening shot.
