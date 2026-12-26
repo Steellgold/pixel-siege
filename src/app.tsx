@@ -48,7 +48,7 @@ import {
 import { EndScreen } from './ui/screens/end-screen.tsx'
 import { Hud } from './ui/screens/hud.tsx'
 import { DropOverlay, NightVision } from './ui/components/drop-overlay.tsx'
-import { useDropMusic } from './ui/hooks/use-drop-music.ts'
+import { loadDropTrack, useDropMusic } from './ui/hooks/use-drop-music.ts'
 import { LobbyScreen } from './ui/screens/lobby-screen.tsx'
 import type { HudSnapshot, HudUpdate } from './ui/screens/hud-types.ts'
 import { LoadingScreen } from './ui/screens/loading-screen.tsx'
@@ -457,7 +457,8 @@ export function App({ profile }: { profile: DiscordProfile | null }) {
     if (screen.touch) enterLandscape()
     game!.input.requestPointerLock()
     try {
-      await maps.load(seed)
+      // The jump track is waited for here so it is ready at the door.
+      await Promise.all([maps.load(seed), loadDropTrack()])
       game!.setLook(savedWardrobe.look)
       const flown = !onFoot.current && !resumed.current
       onFoot.current = false

@@ -29,6 +29,3 @@ dist-ssr
 # Saved games of a local server
 .data
 .env
-
-# Track of the owner for the jump: never committed
-public/assets/audio/drop-music.mp3
