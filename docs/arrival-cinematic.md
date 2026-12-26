@@ -5,8 +5,8 @@ Implemented: `systems/drop/` (clock and players, host-authoritative),
 Models from the owner are in `public/assets/models/cinematic/`. The briefing is
 read over the opening shot (22 s the first time, 10 s afterwards).
 
-The owner's track is optional: `public/assets/audio/drop-music.mp3`, ignored by
-git. Without it the game plays its own synthesized theme.
+The owner's track is streamed from their CDN (`use-drop-music.ts`), never from
+this repository. If it does not load, the game plays its own synthesized theme.
 
 Left to do: health bars over teammates, names once on the ground.
 Player-facing text is in French. The sequence is at night, first person after an exterior opening shot.

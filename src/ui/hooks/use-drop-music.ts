@@ -4,11 +4,11 @@ import type { Game } from '../../game/core/game.ts'
 import type { DropHud } from '../../shared/types/hud.ts'
 import type { Settings } from '../../shared/types/settings.ts'
 
-/** A track the owner puts on the server, never in the repository. */
-const TRACK = '/assets/audio/drop-music.mp3'
+/** The owner's track, served from their CDN and never from the repository. */
+const TRACK = 'https://cdn.gaetanhus.fr/thunderstruck.mp3'
 
 /**
- * Plays that track from the orange light to the ground. Without the file the
+ * Plays that track from the orange light to the ground. If it does not load, the
  * game keeps its own theme.
  */
 export function useDropMusic(
